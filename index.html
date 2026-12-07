@@ -1,184 +1,202 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tanvi Limbani - Senior Android Developer Portfolio">
-  <title>Tanvi Limbani - Android Developer</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+/* ===== Tanvi Limbani – Portfolio Styles ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-<header>
-  <h1>Tanvi Limbani</h1>
-  <p>Senior Android Developer | 5+ Years Experience</p>
-  <p>📍 Adelaide, SA, Australia</p>
-  <a href="https://play.google.com/store/apps/developer?id=holiday+Studio" class="btn" target="_blank">My Apps on Google Play</a>
-</header>
+:root {
+  --green: #3DDC84;
+  --green-dark: #1fae62;
+  --navy: #0f1b2d;
+  --navy-2: #1b2b45;
+  --text: #2b3445;
+  --muted: #6b7486;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --radius: 14px;
+  --shadow: 0 6px 20px rgba(15, 27, 45, 0.08);
+  --shadow-hover: 0 14px 30px rgba(15, 27, 45, 0.16);
+}
 
-<div class="container">
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
-  <section>
-    <h2>About Me</h2>
-    <p>Android Developer with 5+ years of experience designing, building and launching native Android apps in Kotlin and Java, including apps that earned a <strong>4.5-star rating on Google Play</strong>. Experienced across the full app lifecycle, from architecture (MVVM, Clean Architecture, SOLID) and REST API integration through to testing, performance tuning and Play Store release.</p>
-    <p>Hands-on with Jetpack, Firebase, Google Maps and GPS, Bluetooth, push notifications, payment gateways and ad SDKs. Comfortable mentoring junior developers and working closely with designers and backend teams. Now based in Adelaide and open to Android developer opportunities.</p>
-  </section>
+body {
+  margin: 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
 
-  <section>
-    <h2>Skills</h2>
-    <div class="skills">
-      <div class="card"><h3>Programming</h3><p>Kotlin, Java</p></div>
-      <div class="card"><h3>Architecture</h3><p>MVVM, MVP, MVC, Clean Architecture, SOLID principles</p></div>
-      <div class="card"><h3>APIs & Networking</h3><p>RESTful APIs, Retrofit, Volley, JSON, XML</p></div>
-      <div class="card"><h3>Third-Party Services</h3><p>Firebase (Auth, Database, Analytics), Facebook SDK, Google Maps, Geocoding, Payment Gateways</p></div>
-      <div class="card"><h3>Database</h3><p>Room Database, SQL Database, Firebase Database</p></div>
-      <div class="card"><h3>Testing & Optimization</h3><p>Unit, Integration and Automated UI Testing, performance tuning, memory management, profiling tools</p></div>
-      <div class="card"><h3>Version Control</h3><p>Git, GitHub, SourceTree</p></div>
-      <div class="card"><h3>Ads Integration</h3><p>Google AdMob, Facebook Audience Network, AppLovin</p></div>
-      <div class="card"><h3>Other Skills</h3><p>Push Notifications, Bluetooth, GPS & Location Services, Basic Flutter & Swift</p></div>
-    </div>
-  </section>
+/* ===== Header ===== */
+header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  padding: 80px 20px 90px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, #134e3a 100%);
+}
+header::before,
+header::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.12;
+}
+header::before { width: 320px; height: 320px; top: -120px; right: -80px; }
+header::after  { width: 220px; height: 220px; bottom: -90px; left: -60px; }
 
-  <section>
-  <h2>Projects</h2>
-  <div class="projects">
+header h1 { margin: 0; font-size: 3rem; font-weight: 700; letter-spacing: 0.5px; }
+header p { margin: 6px 0; font-size: 1.1rem; color: #cfd8e6; }
+header p:first-of-type {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 18px;
+  border-radius: 30px;
+  background: rgba(61, 220, 132, 0.15);
+  border: 1px solid rgba(61, 220, 132, 0.5);
+  color: var(--green);
+  font-weight: 500;
+}
+header .btn { margin-top: 22px; position: relative; z-index: 1; }
 
-    <div class="card">
-      <h3>Notes App</h3>
-      <p>Simple & secure notepad app for everyday use.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.notes.notepad.notebook.notesapp" class="btn" target="_blank">Play Store</a>
-    </div>
+/* ===== Layout ===== */
+.container { width: 92%; max-width: 1100px; margin: -40px auto 0; position: relative; }
+section { margin-bottom: 50px; }
 
-    <div class="card">
-      <h3>Body Shape Editor</h3>
-      <p>Photo editor for body reshaping and beauty effects.</p>
-      <a href="https://play.google.com/store/apps/details?id=body.shape.editor.slimbodyeditor.bodyphotoeditor.bodyshapeeditorforwomen" class="btn" target="_blank">Play Store</a>
-    </div>
+h2 {
+  position: relative;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 0 0 22px;
+  padding-left: 16px;
+}
+h2::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 5px;
+  border-radius: 4px;
+  background: var(--green);
+}
 
-    <div class="card">
-      <h3>Mi Calendar</h3>
-      <p>Calendar app with event scheduling and reminders.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.mi.calendar.event.schedule" class="btn" target="_blank">Play Store</a>
-    </div>
+/* About Me card overlapping the header */
+.container > section:first-child {
+  background: var(--card);
+  padding: 32px 36px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.container > section:first-child p { color: var(--muted); font-size: 1.02rem; }
+.container > section:first-child strong { color: var(--green-dark); }
 
-    <div class="card">
-      <h3>Dictionary & Translator</h3>
-      <p>Fast dictionary with multi-language translations.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.dictionary.translator" class="btn" target="_blank">Play Store</a>
-    </div>
+/* ===== Cards (Skills & Projects) ===== */
+.skills, .projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 4px solid transparent;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-top-color: var(--green); }
+.card h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--navy); }
+.card p  { margin: 0; color: var(--muted); font-size: .95rem; flex-grow: 1; }
+.projects .card .btn { align-self: flex-start; }
 
-    <div class="card">
-      <h3>Color Widgets</h3>
-      <p>iOS-style widgets for Android customization.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.widgets.colorwidgets.ioswidget" class="btn" target="_blank">Play Store</a>
-    </div>
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 22px;
+  border-radius: 30px;
+  background: var(--green);
+  color: var(--navy);
+  font-weight: 600;
+  font-size: .9rem;
+  text-decoration: none;
+  transition: background .2s ease, transform .2s ease;
+  box-shadow: 0 4px 12px rgba(61, 220, 132, 0.35);
+}
+.btn:hover { background: var(--green-dark); color: #fff; transform: translateY(-2px); }
 
-    <div class="card">
-      <h3>Photo Video Editor</h3>
-      <p>Powerful video maker with music & effects.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.photo.video.editor.videomaker" class="btn" target="_blank">Play Store</a>
-    </div>
+/* ===== Work Experience & Education ===== */
+section:has(ul),
+section:has(h2 + p strong):not(.contact):not(:first-child) {
+  background: var(--card);
+  padding: 32px 36px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+section > p strong { color: var(--navy); font-size: 1.05rem; }
+section > p { margin: 18px 0 6px; color: var(--muted); }
+section > h2 + p { margin-top: 0; }
 
-    <div class="card">
-      <h3>Caller Tunes</h3>
-      <p>Set ringtones and caller tunes easily.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.setcallertune.ringtones.caller.tunes" class="btn" target="_blank">Play Store</a>
-    </div>
+ul {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0 0 0 20px;
+  border-left: 2px solid #e3e9f2;
+}
+ul li { position: relative; padding: 4px 0 4px 18px; color: var(--text); }
+ul li::before {
+  content: "";
+  position: absolute;
+  left: -27px; top: 14px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--green);
+}
 
-    <div class="card">
-      <h3>Alarm Clock</h3>
-      <p>Smart alarm with timer and stopwatch features.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.clock.alarm.timer" class="btn" target="_blank">Play Store</a>
-    </div>
+/* ===== Contact ===== */
+.contact {
+  text-align: center;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  padding: 40px 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.contact h2 { color: #fff; display: table; margin: 0 auto 20px; }
+.contact p {
+  display: inline-block;
+  margin: 8px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #dfe6f0;
+  transition: background .2s ease;
+}
+.contact p:hover { background: rgba(61, 220, 132, 0.2); }
+.contact a { color: #fff; text-decoration: none; font-weight: 500; }
 
-    <div class="card">
-      <h3>Agenda Calendar</h3>
-      <p>Planner app with daily agenda & event reminders.</p>
-      <a href="https://play.google.com/store/apps/details?id=calendar.agenda.planner.schedule.event" class="btn" target="_blank">Play Store</a>
-    </div>
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  padding: 24px;
+  margin-top: 40px;
+  background: var(--navy);
+  color: #9aa6b8;
+  font-size: .9rem;
+}
+footer p { margin: 0; }
 
-    <div class="card">
-      <h3>Bass Booster & Equalizer</h3>
-      <p>Enhance music with sound effects, bass & volume booster.</p>
-      <a href="https://play.google.com/store/apps/details?id=music.effect.sound.volume.equalizer.bass.booster.bassbooster" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Caller Tune App</h3>
-      <p>Download ringtones & set caller tunes instantly.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.destiny.caller.tune.app.download.ringtones.callertune" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Video to MP3 Converter</h3>
-      <p>Convert videos to MP3 quickly with audio editing.</p>
-      <a href="https://play.google.com/store/apps/details?id=videoeditor.mp3videoconverter.videotomp3converter.videotomp3" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>HD Video Player</h3>
-      <p>High-quality video player supporting all formats.</p>
-      <a href="https://play.google.com/store/apps/details?id=jsn.hdvideoplayer" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Jacket Photo Suit Editor</h3>
-      <p>Photo editor with stylish jacket & suit frames.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.smarty.jacket.photo.suit.editor" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Face & Body Editor</h3>
-      <p>Makeup editor with beauty filters and face/body editing tools.</p>
-      <a href="https://play.google.com/store/apps/details?id=bodyeditor.photoeditor.makeup.face" class="btn" target="_blank">Play Store</a>
-    </div>
-  </div>
-</section>
-
-  <section>
-    <h2>Work Experience</h2>
-    <p><strong>Senior Android Developer | Rise-Up Infotech, India</strong> (Sep 2020 – Dec 2024)</p>
-    <ul>
-      <li>Designed, developed and maintained high-performance Android apps in Kotlin and Java.</li>
-      <li>Integrated Google Maps, GPS and geocoding services for location-based features.</li>
-      <li>Developed and maintained Bluetooth-enabled applications.</li>
-      <li>Implemented RESTful API integrations using Retrofit and Volley.</li>
-      <li>Applied MVVM, Clean Architecture and SOLID principles for scalable codebases.</li>
-      <li>Integrated payment gateways for secure transactions and in-app purchases.</li>
-      <li>Integrated third-party SDKs and services such as Calldorado, Firebase Authentication, Facebook Login and analytics.</li>
-      <li>Used push notifications and mobile design guidelines to improve user engagement.</li>
-      <li>Conducted code reviews, performance testing and debugging to optimize apps.</li>
-      <li>Mentored junior developers and supported a collaborative team environment.</li>
-      <li>Worked with UI/UX designers to improve app interfaces, contributing to a 25% increase in user satisfaction scores.</li>
-    </ul>
-    <p><strong>Android Developer | Errows Infotech, India</strong> (June 2019 – Sep 2020)</p>
-    <ul>
-      <li>Assisted in developing and maintaining Android applications using Java and Kotlin.</li>
-      <li>Integrated APIs and Firebase services.</li>
-      <li>Learned and implemented MVP and MVVM architecture.</li>
-      <li>Collaborated with the team to improve UI/UX following mobile design guidelines.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <p><strong>Bachelor of Computer Application</strong> (2017 – 2019)</p>
-    <p>Sutex Bank College of Computer Applications and Science (VNSGU), Gujarat, India</p>
-  </section>
-
-  <section class="contact">
-    <h2>Contact</h2>
-    <p>📧 <a href="mailto:tanvilimbani25@gmail.com">tanvilimbani25@gmail.com</a></p>
-    <p>🔗 <a href="https://www.linkedin.com/in/tanvi-limbani-0b294615a/" target="_blank">LinkedIn</a></p>
-    <p>💻 <a href="https://github.com/TanviLimbani" target="_blank">GitHub</a></p>
-    <p>📍 Adelaide, SA, Australia</p>
-  </section>
-
-</div>
-
-<footer>
-  <p>© 2026 Tanvi Limbani | Android Developer Portfolio</p>
-</footer>
-
-</body>
-</html>
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+  header { padding: 60px 16px 80px; }
+  header h1 { font-size: 2.1rem; }
+  .container > section:first-child,
+  section:has(ul) { padding: 24px 20px; }
+  h2 { font-size: 1.4rem; }
+}
