@@ -3,182 +3,329 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tanvi Limbani - Senior Android Developer Portfolio">
-  <title>Tanvi Limbani - Android Developer</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Tanvi Limbani — Android Developer portfolio showcasing mobile app development skills, experience and projects.">
+  <meta name="theme-color" content="#0b1020">
+  <title>Tanvi Limbani | Android Developer</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface-2: #18233b;
+      --text: #f4f7ff;
+      --muted: #a9b5cc;
+      --accent: #7c9cff;
+      --accent-2: #65e0c2;
+      --line: rgba(255,255,255,.11);
+      --shadow: 0 20px 60px rgba(0,0,0,.25);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(124,156,255,.16), transparent 28rem),
+        radial-gradient(circle at 5% 35%, rgba(101,224,194,.09), transparent 24rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(11,16,32,.78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent-2); }
+    .nav-links { display: flex; align-items: center; gap: 23px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--text); }
+    .menu-btn { display: none; border: 1px solid var(--line); color: var(--text); background: var(--surface); border-radius: 10px; padding: 8px 12px; font-size: 1rem; }
+    .hero { padding: 104px 0 82px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .85fr; align-items: center; gap: 60px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px; border: 1px solid rgba(101,224,194,.25); border-radius: 999px; color: var(--accent-2); background: rgba(101,224,194,.07); font-size: .83rem; font-weight: 650; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.25rem); line-height: 1.04; letter-spacing: -.065em; margin: 22px 0 16px; }
+    h1 span { color: var(--accent); }
+    .hero-copy { color: var(--muted); max-width: 660px; font-size: 1.1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 12px; font-weight: 700; border: 1px solid var(--line); transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { color: #091321; background: linear-gradient(110deg, var(--accent-2), #9cebd8); border: 0; }
+    .btn-secondary { background: rgba(255,255,255,.04); }
+    .hero-card { padding: 28px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, rgba(24,35,59,.95), rgba(18,26,46,.88)); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .hero-card:before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: rgba(124,156,255,.17); filter: blur(5px); top: -90px; right: -70px; }
+    .code-window { position: relative; border: 1px solid var(--line); background: #0c1324; border-radius: 16px; overflow: hidden; }
+    .window-top { padding: 12px 15px; display: flex; gap: 6px; border-bottom: 1px solid var(--line); }
+    .window-top i { width: 8px; height: 8px; border-radius: 50%; background: #ff7b7b; }
+    .window-top i:nth-child(2) { background: #ffd166; }
+    .window-top i:nth-child(3) { background: #65e0c2; }
+    pre { margin: 0; padding: 22px; color: #c6d4f2; font: .88rem/1.9 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; }
+    .code-blue { color: #91aaff; } .code-green { color: #75e4c7; } .code-pink { color: #f2a6d7; }
+    section { padding: 72px 0; }
+    .section-head { margin-bottom: 30px; }
+    .kicker { color: var(--accent-2); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.15; letter-spacing: -.045em; margin: 8px 0 10px; }
+    .section-intro { color: var(--muted); max-width: 720px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 22px; }
+    .panel { background: rgba(18,26,46,.82); border: 1px solid var(--line); border-radius: var(--radius); padding: 27px; }
+    .panel p { color: var(--muted); margin: 0 0 13px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .quick-facts { display: grid; gap: 15px; }
+    .fact { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .fact:last-child { border: 0; padding: 0; }
+    .fact strong { display: block; font-size: 1.02rem; }
+    .fact span { color: var(--muted); font-size: .9rem; }
+    .skills-grid, .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card, .project-card { padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: rgba(18,26,46,.78); transition: transform .2s, border-color .2s; }
+    .skill-card:hover, .project-card:hover { transform: translateY(-4px); border-color: rgba(124,156,255,.5); }
+    .skill-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: var(--accent-2); background: rgba(101,224,194,.1); font-size: 1.15rem; margin-bottom: 13px; }
+    h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .skill-card p, .project-card p { color: var(--muted); margin: 0; font-size: .92rem; }
+    .timeline { display: grid; gap: 18px; }
+    .job { display: grid; grid-template-columns: 210px 1fr; gap: 25px; padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: rgba(18,26,46,.78); }
+    .job-date { color: var(--accent-2); font-weight: 700; font-size: .9rem; }
+    .job-company { color: var(--muted); font-size: .92rem; margin-top: 3px; }
+    .job ul { color: var(--muted); padding-left: 19px; margin: 12px 0 0; }
+    .job li { margin: 5px 0; }
+    .project-card { display: flex; flex-direction: column; min-height: 205px; }
+    .project-card .project-link { color: var(--accent-2); font-weight: 700; font-size: .9rem; margin-top: auto; padding-top: 18px; }
+    .project-tag { display: inline-block; color: var(--accent); background: rgba(124,156,255,.1); border-radius: 999px; padding: 4px 9px; font-size: .72rem; font-weight: 700; margin-bottom: 13px; width: fit-content; }
+    .education { display: flex; align-items: flex-start; gap: 17px; }
+    .education .skill-icon { flex: 0 0 42px; }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding: 34px; border-radius: 24px; border: 1px solid rgba(124,156,255,.3); background: linear-gradient(120deg, rgba(124,156,255,.13), rgba(101,224,194,.08)); }
+    .contact-panel p { color: var(--muted); margin: 8px 0 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 25px 0; font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 820px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 75px; }
+      .hero-card { max-width: 560px; }
+      .skills-grid, .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .job { grid-template-columns: 1fr; gap: 8px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .nav-inner { min-height: 64px; flex-wrap: wrap; padding: 12px 0; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 12px; padding: 8px 0 5px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 62px 0 48px; }
+      section { padding: 52px 0; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr; }
+      .panel, .job, .contact-panel { padding: 21px; }
+      h1 { font-size: 3rem; }
+      .hero-copy { font-size: 1rem; }
+    }
+  </style>
 </head>
 <body>
-
-<header>
-  <h1>Tanvi Limbani</h1>
-  <p>Senior Android Developer | 5+ Years Experience</p>
-  <p>📍 Adelaide, SA, Australia</p>
-  <a href="https://play.google.com/store/apps/developer?id=holiday+Studio" class="btn" target="_blank">My Apps on Google Play</a>
-</header>
-
-<div class="container">
-
-  <section>
-    <h2>About Me</h2>
-    <p>Android Developer with 5+ years of experience designing, building and launching native Android apps in Kotlin and Java, including apps that earned a <strong>4.5-star rating on Google Play</strong>. Experienced across the full app lifecycle, from architecture (MVVM, Clean Architecture, SOLID) and REST API integration through to testing, performance tuning and Play Store release.</p>
-    <p>Hands-on with Jetpack, Firebase, Google Maps and GPS, Bluetooth, push notifications, payment gateways and ad SDKs. Comfortable mentoring junior developers and working closely with designers and backend teams. Now based in Adelaide and open to Android developer opportunities.</p>
-  </section>
-
-  <section>
-    <h2>Skills</h2>
-    <div class="skills">
-      <div class="card"><h3>Programming</h3><p>Kotlin, Java</p></div>
-      <div class="card"><h3>Architecture</h3><p>MVVM, MVP, MVC, Clean Architecture, SOLID principles</p></div>
-      <div class="card"><h3>APIs & Networking</h3><p>RESTful APIs, Retrofit, Volley, JSON, XML</p></div>
-      <div class="card"><h3>Third-Party Services</h3><p>Firebase (Auth, Database, Analytics), Facebook SDK, Google Maps, Geocoding, Payment Gateways</p></div>
-      <div class="card"><h3>Database</h3><p>Room Database, SQL Database, Firebase Database</p></div>
-      <div class="card"><h3>Testing & Optimization</h3><p>Unit, Integration and Automated UI Testing, performance tuning, memory management, profiling tools</p></div>
-      <div class="card"><h3>Version Control</h3><p>Git, GitHub, SourceTree</p></div>
-      <div class="card"><h3>Ads Integration</h3><p>Google AdMob, Facebook Audience Network, AppLovin</p></div>
-      <div class="card"><h3>Other Skills</h3><p>Push Notifications, Bluetooth, GPS & Location Services, Basic Flutter & Swift</p></div>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">Tanvi<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
     </div>
-  </section>
+  </nav>
 
-  <section>
-  <h2>Projects</h2>
-  <div class="projects">
+  <main>
+    <header class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Android Developer · Adelaide, Australia</div>
+          <h1>Hi, I'm Tanvi<br><span>Android Developer.</span></h1>
+          <p class="hero-copy">I build practical, user-friendly Android applications with a focus on clean architecture, reliable integrations and smooth user experiences. Explore my skills, experience and selected projects below.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore Projects <span>↗</span></a>
+            <a class="btn btn-secondary" href="mailto:tanvilimbani25@gmail.com">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Code illustration">
+          <div class="code-window">
+            <div class="window-top"><i></i><i></i><i></i></div>
+            <pre><span class="code-pink">class</span> <span class="code-blue">AndroidDeveloper</span> {
 
-    <div class="card">
-      <h3>Notes App</h3>
-      <p>Simple & secure notepad app for everyday use.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.notes.notepad.notebook.notesapp" class="btn" target="_blank">Play Store</a>
+  <span class="code-pink">val</span> name = <span class="code-green">"Tanvi Limbani"</span>
+  <span class="code-pink">val</span> location = <span class="code-green">"Adelaide, AU"</span>
+
+  <span class="code-pink">fun</span> buildApps() {
+    learn()
+    create()
+    improve()
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Introduction</div>
+          <h2>About Me</h2>
+          <p class="section-intro">A little about my background and the way I approach Android development.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I'm an Android Developer with 5+ years of experience designing, developing and launching native Android applications using Kotlin and Java. My work includes apps published on Google Play, including applications that have achieved a 4.5-star rating.</p>
+            <p>I have experience across the app development lifecycle, including application architecture, REST API integration, database work, testing, debugging and performance optimisation. I enjoy solving technical problems and collaborating with designers, backend teams and fellow developers.</p>
+            <p>Now based in Adelaide, South Australia, I'm interested in Android development opportunities where I can contribute my skills and continue growing as a developer.</p>
+          </div>
+          <div class="panel quick-facts">
+            <div class="fact"><strong>5+ Years</strong><span>Android development experience</span></div>
+            <div class="fact"><strong>Kotlin & Java</strong><span>Native Android development</span></div>
+            <div class="fact"><strong>Adelaide, SA</strong><span>Australia</span></div>
+            <div class="fact"><strong>Google Play</strong><span>Published mobile applications</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">What I Work With</div>
+          <h2>Technical Skills</h2>
+          <p class="section-intro">Tools, technologies and development practices from my Android experience.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="skill-icon">⌘</div><h3>Programming</h3><p>Kotlin, Java</p></article>
+          <article class="skill-card"><div class="skill-icon">▣</div><h3>Architecture</h3><p>MVVM, MVP, MVC, Clean Architecture, SOLID principles</p></article>
+          <article class="skill-card"><div class="skill-icon">⇄</div><h3>APIs & Networking</h3><p>RESTful APIs, Retrofit, Volley, JSON, XML</p></article>
+          <article class="skill-card"><div class="skill-icon">☁</div><h3>Third-Party Services</h3><p>Firebase, Facebook SDK, Google Maps, Geocoding, Payment Gateways</p></article>
+          <article class="skill-card"><div class="skill-icon">▤</div><h3>Database</h3><p>Room Database, SQL Database, Firebase Database</p></article>
+          <article class="skill-card"><div class="skill-icon">✓</div><h3>Testing & Optimisation</h3><p>Unit, integration and automated UI testing, performance tuning, memory management</p></article>
+          <article class="skill-card"><div class="skill-icon">⑂</div><h3>Version Control</h3><p>Git, GitHub, SourceTree</p></article>
+          <article class="skill-card"><div class="skill-icon">◉</div><h3>Ads Integration</h3><p>Google AdMob, Facebook Audience Network, AppLovin</p></article>
+          <article class="skill-card"><div class="skill-icon">✦</div><h3>Other Technologies</h3><p>Push Notifications, Bluetooth, GPS & Location Services, basic Flutter and Swift</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Career Journey</div>
+          <h2>Work Experience</h2>
+          <p class="section-intro">My professional experience in Android application development.</p>
+        </div>
+        <div class="timeline">
+          <article class="job">
+            <div><div class="job-date">Sep 2020 – Dec 2024</div><div class="job-company">Rise-Up Infotech · India</div></div>
+            <div>
+              <h3>Senior Android Developer</h3>
+              <ul>
+                <li>Designed, developed and maintained Android applications using Kotlin and Java.</li>
+                <li>Integrated Google Maps, GPS and geocoding services for location-based features.</li>
+                <li>Developed and maintained Bluetooth-enabled applications.</li>
+                <li>Implemented RESTful API integrations using Retrofit and Volley.</li>
+                <li>Applied MVVM, Clean Architecture and SOLID principles to build maintainable codebases.</li>
+                <li>Integrated payment gateways, Firebase services, Facebook Login, analytics and push notifications.</li>
+                <li>Conducted code reviews, performance testing and debugging to improve application quality.</li>
+                <li>Collaborated with UI/UX designers and backend teams, and supported junior developers.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <div><div class="job-date">Jun 2019 – Sep 2020</div><div class="job-company">Errows Infotech · India</div></div>
+            <div>
+              <h3>Android Developer</h3>
+              <ul>
+                <li>Assisted in developing and maintaining Android applications using Java and Kotlin.</li>
+                <li>Integrated APIs and Firebase services.</li>
+                <li>Learned and implemented MVP and MVVM architecture.</li>
+                <li>Collaborated with the team to improve user interfaces following mobile design guidelines.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">Selected Work</div>
+          <h2>Projects</h2>
+          <p class="section-intro">A selection of Android applications associated with my development work.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card"><span class="project-tag">Productivity</span><h3>Notes App</h3><p>A simple and secure notepad app for everyday use.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=com.notes.notepad.notebook.notesapp" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Photo Editing</span><h3>Body Shape Editor</h3><p>A photo editor for body reshaping and beauty effects.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=body.shape.editor.slimbodyeditor.bodyphotoeditor.bodyshapeeditorforwomen" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Calendar</span><h3>Mi Calendar</h3><p>A calendar app with event scheduling and reminders.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=com.mi.calendar.event.schedule" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Utilities</span><h3>Dictionary & Translator</h3><p>A dictionary app with multi-language translation features.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=com.dictionary.translator" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Customisation</span><h3>Color Widgets</h3><p>iOS-style widgets for Android customisation.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=com.widgets.colorwidgets.ioswidget" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Media</span><h3>Photo Video Editor</h3><p>A video maker with music and effects.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=com.photo.video.editor.videomaker" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Utilities</span><h3>Caller Tunes</h3><p>An app for setting ringtones and caller tunes.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=com.setcallertune.ringtones.caller.tunes" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Productivity</span><h3>Alarm Clock</h3><p>A smart alarm with timer and stopwatch features.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=com.clock.alarm.timer" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Calendar</span><h3>Agenda Calendar</h3><p>A planner with daily agenda and event reminders.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=calendar.agenda.planner.schedule.event" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Audio</span><h3>Bass Booster & Equalizer</h3><p>An audio app with sound effects, bass and volume booster features.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=music.effect.sound.volume.equalizer.bass.booster.bassbooster" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Media</span><h3>Video to MP3 Converter</h3><p>Converts videos to MP3 with audio editing features.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=videoeditor.mp3videoconverter.videotomp3converter.videotomp3" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Media</span><h3>HD Video Player</h3><p>A video player supporting multiple media formats.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=jsn.hdvideoplayer" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Photo Editing</span><h3>Jacket Photo Suit Editor</h3><p>A photo editor with jacket and suit frames.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=com.smarty.jacket.photo.suit.editor" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+          <article class="project-card"><span class="project-tag">Photo Editing</span><h3>Face & Body Editor</h3><p>A makeup editor with beauty filters and face and body editing tools.</p><a class="project-link" href="https://play.google.com/store/apps/details?id=bodyeditor.photoeditor.makeup.face" target="_blank" rel="noopener noreferrer">View on Google Play ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Education</div><h2>Academic Background</h2></div>
+        <div class="panel education">
+          <div class="skill-icon">▣</div>
+          <div><h3>Bachelor of Computer Application (2017 – 2019)</h3><p>Sutex Bank College of Computer Applications and Science (VNSGU), Gujarat, India</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div><div class="kicker">Let's Connect</div><h2>Have an opportunity in mind?</h2><p>Feel free to contact me about Android development opportunities or professional collaboration.</p></div>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="mailto:tanvilimbani25@gmail.com">Email Me ↗</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/tanvi-limbani-0b294615a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/TanviLimbani" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Tanvi Limbani · Android Developer Portfolio</span>
+      <span>Designed & built with HTML and CSS</span>
     </div>
-
-    <div class="card">
-      <h3>Body Shape Editor</h3>
-      <p>Photo editor for body reshaping and beauty effects.</p>
-      <a href="https://play.google.com/store/apps/details?id=body.shape.editor.slimbodyeditor.bodyphotoeditor.bodyshapeeditorforwomen" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Mi Calendar</h3>
-      <p>Calendar app with event scheduling and reminders.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.mi.calendar.event.schedule" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Dictionary & Translator</h3>
-      <p>Fast dictionary with multi-language translations.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.dictionary.translator" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Color Widgets</h3>
-      <p>iOS-style widgets for Android customization.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.widgets.colorwidgets.ioswidget" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Photo Video Editor</h3>
-      <p>Powerful video maker with music & effects.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.photo.video.editor.videomaker" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Caller Tunes</h3>
-      <p>Set ringtones and caller tunes easily.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.setcallertune.ringtones.caller.tunes" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Alarm Clock</h3>
-      <p>Smart alarm with timer and stopwatch features.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.clock.alarm.timer" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Agenda Calendar</h3>
-      <p>Planner app with daily agenda & event reminders.</p>
-      <a href="https://play.google.com/store/apps/details?id=calendar.agenda.planner.schedule.event" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Bass Booster & Equalizer</h3>
-      <p>Enhance music with sound effects, bass & volume booster.</p>
-      <a href="https://play.google.com/store/apps/details?id=music.effect.sound.volume.equalizer.bass.booster.bassbooster" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Caller Tune App</h3>
-      <p>Download ringtones & set caller tunes instantly.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.destiny.caller.tune.app.download.ringtones.callertune" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Video to MP3 Converter</h3>
-      <p>Convert videos to MP3 quickly with audio editing.</p>
-      <a href="https://play.google.com/store/apps/details?id=videoeditor.mp3videoconverter.videotomp3converter.videotomp3" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>HD Video Player</h3>
-      <p>High-quality video player supporting all formats.</p>
-      <a href="https://play.google.com/store/apps/details?id=jsn.hdvideoplayer" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Jacket Photo Suit Editor</h3>
-      <p>Photo editor with stylish jacket & suit frames.</p>
-      <a href="https://play.google.com/store/apps/details?id=com.smarty.jacket.photo.suit.editor" class="btn" target="_blank">Play Store</a>
-    </div>
-
-    <div class="card">
-      <h3>Face & Body Editor</h3>
-      <p>Makeup editor with beauty filters and face/body editing tools.</p>
-      <a href="https://play.google.com/store/apps/details?id=bodyeditor.photoeditor.makeup.face" class="btn" target="_blank">Play Store</a>
-    </div>
-  </div>
-</section>
-
-  <section>
-    <h2>Work Experience</h2>
-    <p><strong>Senior Android Developer | Rise-Up Infotech, India</strong> (Sep 2020 – Dec 2024)</p>
-    <ul>
-      <li>Designed, developed and maintained high-performance Android apps in Kotlin and Java.</li>
-      <li>Integrated Google Maps, GPS and geocoding services for location-based features.</li>
-      <li>Developed and maintained Bluetooth-enabled applications.</li>
-      <li>Implemented RESTful API integrations using Retrofit and Volley.</li>
-      <li>Applied MVVM, Clean Architecture and SOLID principles for scalable codebases.</li>
-      <li>Integrated payment gateways for secure transactions and in-app purchases.</li>
-      <li>Integrated third-party SDKs and services such as Calldorado, Firebase Authentication, Facebook Login and analytics.</li>
-      <li>Used push notifications and mobile design guidelines to improve user engagement.</li>
-      <li>Conducted code reviews, performance testing and debugging to optimize apps.</li>
-      <li>Mentored junior developers and supported a collaborative team environment.</li>
-      <li>Worked with UI/UX designers to improve app interfaces, contributing to a 25% increase in user satisfaction scores.</li>
-    </ul>
-    <p><strong>Android Developer | Errows Infotech, India</strong> (June 2019 – Sep 2020)</p>
-    <ul>
-      <li>Assisted in developing and maintaining Android applications using Java and Kotlin.</li>
-      <li>Integrated APIs and Firebase services.</li>
-      <li>Learned and implemented MVP and MVVM architecture.</li>
-      <li>Collaborated with the team to improve UI/UX following mobile design guidelines.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <p><strong>Bachelor of Computer Application</strong> (2017 – 2019)</p>
-    <p>Sutex Bank College of Computer Applications and Science (VNSGU), Gujarat, India</p>
-  </section>
-
-  <section class="contact">
-    <h2>Contact</h2>
-    <p>📧 <a href="mailto:tanvilimbani25@gmail.com">tanvilimbani25@gmail.com</a></p>
-    <p>🔗 <a href="https://www.linkedin.com/in/tanvi-limbani-0b294615a/" target="_blank">LinkedIn</a></p>
-    <p>💻 <a href="https://github.com/TanviLimbani" target="_blank">GitHub</a></p>
-    <p>📍 Adelaide, SA, Australia</p>
-  </section>
-
-</div>
-
-<footer>
-  <p>© 2026 Tanvi Limbani | Android Developer Portfolio</p>
-</footer>
-
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
 </body>
 </html>
